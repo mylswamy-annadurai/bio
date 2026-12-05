@@ -4,7 +4,13 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { request } from 'node:http';
 import { createPreviewServer } from '../scripts/preview.mjs';
-import { distDirectory, projectRoot, pageFiles, discoveryFiles } from '../lib/project.mjs';
+import {
+  distDirectory,
+  projectRoot,
+  pageFiles,
+  discoveryFiles,
+  verificationFiles,
+} from '../lib/project.mjs';
 
 test('publishing includes public assets and notices, never workspace material', () => {
   const top = readdirSync(distDirectory).sort();
@@ -13,6 +19,7 @@ test('publishing includes public assets and notices, never workspace material', 
     [
       ...pageFiles,
       ...discoveryFiles,
+      ...verificationFiles,
       'sw.js',
       'assets',
       '.nojekyll',

@@ -9,7 +9,13 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
-import { projectRoot, distDirectory, pageFiles, discoveryFiles } from '../lib/project.mjs';
+import {
+  projectRoot,
+  distDirectory,
+  pageFiles,
+  discoveryFiles,
+  verificationFiles,
+} from '../lib/project.mjs';
 
 // This is the only directory this script may replace. Reject redirected paths.
 const root = realpathSync(projectRoot);
@@ -42,6 +48,7 @@ for (const file of [
   'LICENSE',
   'THIRD_PARTY_NOTICES.md',
   ...discoveryFiles,
+  ...verificationFiles,
 ]) {
   copyFileSync(join(projectRoot, file), join(destination, file));
 }
