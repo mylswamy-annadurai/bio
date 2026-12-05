@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { renderCalendar } from './lib/calendar.mjs';
 import { copyrightNotice } from './lib/legal.mjs';
 import { projectRoot } from './lib/project.mjs';
+import { siteUrl } from './lib/site.mjs';
 import { renderTamil } from './lib/tamil.mjs';
 import { renderSources } from './lib/sources.mjs';
 import { renderEvidence, evidenceLinks } from './lib/evidence.mjs';
@@ -57,14 +58,14 @@ const page = (file, title, content, language = 'en') => {
     'sources.html':
       'Sources, archival provenance, editorial notes and image credits for the biography of Dr. Mylswamy Annadurai.',
   };
-  const canonical = 'https://for-moon-man.github.io/bio/' + file;
+  const canonical = siteUrl + file;
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://for-moon-man.github.io/bio/#website',
-        url: 'https://for-moon-man.github.io/bio/',
+        '@id': `${siteUrl}#website`,
+        url: siteUrl,
         name: 'Dr. Mylswamy Annadurai — Moon Man of India',
         inLanguage: ['en', 'ta'],
       },
@@ -75,14 +76,14 @@ const page = (file, title, content, language = 'en') => {
         name: title,
         description: descriptions[file],
         inLanguage: language,
-        isPartOf: { '@id': 'https://for-moon-man.github.io/bio/#website' },
-        about: { '@id': 'https://for-moon-man.github.io/bio/#person' },
+        isPartOf: { '@id': `${siteUrl}#website` },
+        about: { '@id': `${siteUrl}#person` },
       },
       ...(file === 'index.html'
         ? [
             {
               '@type': 'Person',
-              '@id': 'https://for-moon-man.github.io/bio/#person',
+              '@id': `${siteUrl}#person`,
               name: 'Mylswamy Annadurai',
               alternateName: 'Moon Man of India',
               sameAs: Object.values(profiles),
@@ -100,7 +101,7 @@ const page = (file, title, content, language = 'en') => {
     ],
   };
   const html = `<!doctype html>
-<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161817"><meta name="description" content="${escape(descriptions[file])}"><title>${escape(title)} | Dr. Mylswamy Annadurai</title><link rel="canonical" href="${canonical}">${file === 'index.html' ? '<link rel="alternate" hreflang="ta" href="https://for-moon-man.github.io/bio/tamil.html"><link rel="alternate" hreflang="en" href="https://for-moon-man.github.io/bio/index.html">' : ''}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/visuals.css"><link rel="stylesheet" href="assets/embeds.css"><link rel="stylesheet" href="assets/public-life.css"><link rel="stylesheet" href="assets/review.css"><link rel="stylesheet" href="assets/books.css">${file === 'index.html' ? '<link rel="stylesheet" href="assets/calendar.css">' : ''}<script defer src="assets/lucide.js"></script><script defer src="assets/site.js"></script><script defer src="assets/visuals.js"></script><script defer src="assets/embeds.js"></script>${['index.html', 'honours.html'].includes(file) ? '<script defer src="assets/honours-cache.js"></script>' : ''}</head>
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161817"><meta name="description" content="${escape(descriptions[file])}"><title>${escape(title)} | Dr. Mylswamy Annadurai</title><link rel="canonical" href="${canonical}">${file === 'index.html' ? '<link rel="alternate" hreflang="ta" href="' + siteUrl + 'tamil.html"><link rel="alternate" hreflang="en" href="' + siteUrl + 'index.html">' : ''}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/visuals.css"><link rel="stylesheet" href="assets/embeds.css"><link rel="stylesheet" href="assets/public-life.css"><link rel="stylesheet" href="assets/review.css"><link rel="stylesheet" href="assets/books.css">${file === 'index.html' ? '<link rel="stylesheet" href="assets/calendar.css">' : ''}<script defer src="assets/lucide.js"></script><script defer src="assets/site.js"></script><script defer src="assets/visuals.js"></script><script defer src="assets/embeds.js"></script>${['index.html', 'honours.html'].includes(file) ? '<script defer src="assets/honours-cache.js"></script>' : ''}</head>
 <body id="top" class="${file === 'index.html' ? 'home' : 'interior'}"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="identity" href="index.html" aria-label="Dr. Mylswamy Annadurai home"><span class="identity-mark">ma<span>.</span></span><span class="identity-name">DR. MYLSWAMY<br>ANNADURAI</span></a><nav id="navigation" aria-label="Main navigation">${nav.map(([url, label]) => `<a href="${url}" ${file === url ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><div class="header-actions"><a class="language" href="tamil.html${{ 'biography.html': '#life', 'missions.html': '#lunar-discovery', 'honours.html': '#honours', 'gallery.html': '#gallery', 'sources.html': '#notes' }[file] || ''}" hreflang="ta" aria-label="Read the Tamil edition">Tamil</a><button class="icon-button menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button></div></header>
 <main id="main">${content}${renderEvidence(file.replace('.html', ''))}</main>${viewer()}

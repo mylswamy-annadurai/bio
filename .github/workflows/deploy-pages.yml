@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: Verify committed generated files
-        run: git diff --exit-code -- '*.html' assets/lucide.js assets/licenses/Lucide-ISC.txt
+        run: git diff --exit-code -- '*.html' assets/lucide.js assets/licenses/Lucide-ISC.txt 'llms*.txt' llm.txt robots.txt sitemap.xml
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

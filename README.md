@@ -2,7 +2,7 @@
 
 A bilingual biography website covering Dr. Annadurai's life, space missions, honours, public talks, and upcoming events. The English edition has a modern editorial design; the Tamil edition uses a traditional literary style. Both run on static hosting with no backend.
 
-[English edition](https://for-moon-man.github.io/bio/) · [தமிழ்ப் பதிப்பு](https://for-moon-man.github.io/bio/tamil.html) · [Contributing](CONTRIBUTING.md) · [Copyright](LICENSE)
+[English edition](https://mylswamy-annadurai.com/) · [தமிழ்ப் பதிப்பு](https://mylswamy-annadurai.com/tamil.html) · [Contributing](CONTRIBUTING.md) · [Copyright](LICENSE)
 
 ## Quick start
 

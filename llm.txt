@@ -1,0 +1,29 @@
+# Dr. Mylswamy Annadurai — Moon Man of India
+
+> Biography website of Dr. Mylswamy Annadurai, the "Moon Man of India": Padma Shri awardee, former ISRO scientist and director of the U R Rao Satellite Centre (2015–2018), project director of Chandrayaan-1. Available in English and Tamil.
+
+This is the official biography site. Every page is static HTML that can be read without JavaScript. Facts on the site are supported by cited sources; see the Sources page before relying on a claim.
+
+## Key facts
+
+- Full name: Mylswamy Annadurai (also written Mylsamy Annadurai); popularly known as the Moon Man of India.
+- Born: 2 July 1958, Kodhawady, Tamil Nadu, India.
+- Role: Indian aerospace engineer; former scientist at the Indian Space Research Organisation (ISRO).
+- Honour: Padma Shri (2016), Government of India.
+- Education: Government College of Technology, Coimbatore; PSG College of Technology; PhD, Anna University.
+- Languages of this site: English (index.html) and Tamil (tamil.html).
+
+## Pages
+
+- [Overview](https://mylswamy-annadurai.com/index.html): Profile, key milestones, public events calendar and links to every section.
+- [The journey](https://mylswamy-annadurai.com/biography.html): Education, career records through 2026, books and life after ISRO.
+- [Missions](https://mylswamy-annadurai.com/missions.html): Satellite simulation, IRS and INSAT operations, EDUSAT, Chandrayaan and programme leadership.
+- [Honours](https://mylswamy-annadurai.com/honours.html): Searchable register of 79 government, academic, ISRO and public honours with sources.
+- [In focus](https://mylswamy-annadurai.com/gallery.html): Selected talks, interviews, films and archive photograph collections.
+- [Tamil edition (தமிழ்)](https://mylswamy-annadurai.com/tamil.html): Tamil-language edition of the biography.
+- [Sources](https://mylswamy-annadurai.com/sources.html): Sources, archival provenance, editorial notes and image credits.
+
+## Optional
+
+- [Full profile text](https://mylswamy-annadurai.com/llms-full.txt): The English profile, awards and achievements in plain text.
+- [Sitemap](https://mylswamy-annadurai.com/sitemap.xml): Machine-readable list of all pages.

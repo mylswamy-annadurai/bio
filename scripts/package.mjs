@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
-import { projectRoot, distDirectory, pageFiles } from '../lib/project.mjs';
+import { projectRoot, distDirectory, pageFiles, discoveryFiles } from '../lib/project.mjs';
 
 // This is the only directory this script may replace. Reject redirected paths.
 const root = realpathSync(projectRoot);
@@ -36,7 +36,13 @@ function copyAssets(source, target) {
     }
   }
 }
-for (const file of [...pageFiles, 'sw.js', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+for (const file of [
+  ...pageFiles,
+  'sw.js',
+  'LICENSE',
+  'THIRD_PARTY_NOTICES.md',
+  ...discoveryFiles,
+]) {
   copyFileSync(join(projectRoot, file), join(destination, file));
 }
 copyAssets(join(projectRoot, 'assets'), join(destination, 'assets'));

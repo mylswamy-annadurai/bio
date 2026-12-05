@@ -4,13 +4,21 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { request } from 'node:http';
 import { createPreviewServer } from '../scripts/preview.mjs';
-import { distDirectory, projectRoot, pageFiles } from '../lib/project.mjs';
+import { distDirectory, projectRoot, pageFiles, discoveryFiles } from '../lib/project.mjs';
 
 test('publishing includes public assets and notices, never workspace material', () => {
   const top = readdirSync(distDirectory).sort();
   assert.deepEqual(
     top,
-    [...pageFiles, 'sw.js', 'assets', '.nojekyll', 'LICENSE', 'THIRD_PARTY_NOTICES.md'].sort(),
+    [
+      ...pageFiles,
+      ...discoveryFiles,
+      'sw.js',
+      'assets',
+      '.nojekyll',
+      'LICENSE',
+      'THIRD_PARTY_NOTICES.md',
+    ].sort(),
   );
   for (const file of pageFiles) {
     const html = readFileSync(join(distDirectory, file), 'utf8');
@@ -79,4 +87,20 @@ test('preview serves the publishing artifact and rejects unsafe or unsupported r
   }
   assert.equal((await get('/%zz')).status, 400);
   assert.equal((await get('/', 'POST')).status, 405);
+});
+
+test('AI discovery files are current, identical where required, and use the public domain', () => {
+  const read = (name) => readFileSync(join(distDirectory, name), 'utf8');
+  const site = 'https://mylswamy-annadurai.com/';
+  assert.equal(read('llms.txt'), read('llm.txt'));
+  assert.ok(read('llms.txt').startsWith('# Dr. Mylswamy Annadurai'));
+  assert.ok(read('robots.txt').includes('Sitemap: ' + site + 'sitemap.xml'));
+  for (const file of pageFiles) {
+    assert.ok(read('llms.txt').includes(site + file), file);
+    assert.ok(read(file).includes('rel="canonical" href="' + site), file);
+    assert.ok(!read(file).includes('github.io'), file);
+  }
+  for (const name of discoveryFiles) {
+    assert.equal(read(name), readFileSync(join(projectRoot, name), 'utf8'), name);
+  }
 });

@@ -16,7 +16,7 @@ Once these files are committed to a GitHub repository:
 3. In **Actions → Deploy GitHub Pages → Run workflow**, select the intended branch and run it.
 4. Review the deployment URL, both language editions, image credits, and the live calendar.
 
-No GitHub account settings or deployments are changed by local builds. This workspace may be used without Git; the workflows take effect only after it is committed and pushed to a GitHub repository. The canonical metadata currently targets `https://for-moon-man.github.io/bio/`; update the URL references in `build.mjs` and `lib/tamil.mjs` if publishing elsewhere.
+No GitHub account settings or deployments are changed by local builds. This workspace may be used without Git; the workflows take effect only after it is committed and pushed to a GitHub repository. The canonical metadata targets `https://mylswamy-annadurai.com/`; to publish elsewhere, change `siteUrl` in `lib/site.mjs` and rebuild. `npm run build` and `upload-to-github.ps1` also regenerate `llms.txt`, `llm.txt`, `llms-full.txt`, `robots.txt` and `sitemap.xml` (see `scripts/generate-llms.mjs`); they are published at the site root. The custom domain itself is configured in the repository's GitHub Pages settings and in Cloudflare DNS, not in this repository.
 
 The deployment workflow uses narrowly scoped permissions and an environment-bound GitHub token. It needs no personal access token or Google credentials. Actions are pinned to commit hashes, and Dependabot monitors their updates.
 
